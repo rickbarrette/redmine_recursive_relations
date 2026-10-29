@@ -13,7 +13,7 @@ Redmine::Plugin.register :redmine_recursive_relations do
   name 'Recursive Issue Relations'
   author 'Rick Barrette'
   description 'Automatically cross-relates all issues provided in a single relation string.'
-  version '2026.8.0'
+  version '2026.10.0'
   url 'https://github.com/rickbarrette/redmine_recursive_relations'
   author_url 'https://github.com/rickbarrette'
 
