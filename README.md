@@ -4,8 +4,11 @@
 This plugin extends the default issue relation functionality in Redmine. When adding multiple issues as a relation via a comma-separated string (e.g., `12, 13, 15`), Redmine natively links the base issue to each of these targets. This plugin automatically extends this behavior by cross-relating all the newly provided issues with each other.
 
 ## Features
-- Automatically creates cross-relations for comma-separated issue IDs.
-- Gracefully handles validation failures (e.g., missing issues, cross-project restrictions).
+- Automatically creates cross-relations for comma-separated issue IDs (`12, #13, 15` all work).
+- Only for "Related to": directional types (blocks, precedes, duplicates, copied to) are never cross-linked, since that would invent relations and could reschedule or close issues.
+- Only cross-links issues Redmine actually related to the base issue, and only where you're allowed to manage relations in both issues' projects.
+- Cross-links at most 10 issues per request (45 relations), to avoid flooding issue history and notifications.
+- Gracefully handles validation failures (e.g., missing issues, cross-project restrictions); problems are logged, never shown as an error page.
 - Lightweight, using standard Rails `ActiveSupport::Concern` to patch the controller without overriding core files.
 
 ---
